@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>アルティメット大富豪 | UltimateTycoon</title>
+<style>
+:root{color-scheme:dark;--red:#ed1c24;--ink:#08090d;--panel:#17191f;--gold:#f4cf58;--muted:#aeb2bd}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,#252832 0%,#101116 48%,#07080b 100%);color:#f8f8fb;font-family:Arial,"Noto Sans JP",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background:repeating-linear-gradient(135deg,transparent 0 34px,#fff 35px,#fff 36px,transparent 37px 70px);mask-image:linear-gradient(120deg,#000,transparent 75%)}
+header{position:relative;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--red);background:#08090de8;clip-path:polygon(0 0,100% 0,100% 78%,98% 100%,0 100%)}
+h1{font-size:clamp(17px,3vw,23px);letter-spacing:.13em;margin:0;font-weight:1000;font-style:italic;text-shadow:3px 2px 0 #7d1018}h1 span{color:#fff}.sub{font-size:10px;color:var(--red);letter-spacing:.28em;font-weight:900}
+main{position:relative;max-width:1050px;margin:auto;padding:16px;display:grid;gap:14px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.pill{border:1px solid #ffffff35;border-radius:2px;padding:7px 12px;font-size:12px;background:#12141bdc;clip-path:polygon(0 0,100% 0,100% 75%,94% 100%,0 100%)}.status{color:var(--gold);font-weight:900}
+.table{position:relative;background:linear-gradient(145deg,#222630,#11131a 72%);border:1px solid #ffffff25;border-top:3px solid var(--red);border-radius:3px;padding:15px;min-height:355px;display:grid;grid-template-rows:auto 1fr auto;gap:13px;box-shadow:0 18px 55px #000a;overflow:hidden}
+.table:before{content:"";position:absolute;inset:8px;border:1px solid #ffffff12;pointer-events:none}
+.opponents{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.player{background:linear-gradient(120deg,#252832,#11131a);border:1px solid #ffffff20;border-left:3px solid #555;padding:10px;text-align:center;min-width:0;transform:skew(-2deg)}.player.active{border-left-color:var(--red);background:linear-gradient(120deg,#542027,#17151a);box-shadow:0 0 18px #ed1c2433}.player .name{font-size:12px;font-weight:900;letter-spacing:.1em}.player .rank{font-size:10px;color:var(--gold);margin-top:3px}.count{font-size:11px;color:var(--muted);margin-top:5px}
+.field{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;text-align:center;min-height:145px}.field-label{font-size:10px;letter-spacing:.35em;color:#e6e6e9;font-weight:900}.played{display:flex;gap:8px;min-height:92px;align-items:center;justify-content:center}.empty{color:#ffffff45;font-size:13px;letter-spacing:.08em}.log{font-size:12px;color:#f0dba0;min-height:18px;text-align:center}
+.hand-wrap{background:linear-gradient(145deg,#1d2029,#101218);border:1px solid #ffffff28;border-top:3px solid #eee;border-radius:3px;padding:14px;box-shadow:0 12px 35px #0007}.hand-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hand-title strong{letter-spacing:.2em;font-size:12px}.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.card{width:49px;height:72px;background:linear-gradient(145deg,#fff,#e6e4de);color:#141414;border:0;border-radius:3px;box-shadow:0 4px 9px #0008;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:1000;cursor:pointer;position:relative;transition:transform .16s,filter .16s;padding:3px;clip-path:polygon(0 0,100% 0,100% 88%,88% 100%,0 100%)}
+.card .v{font-size:20px;line-height:1}.card .s{font-size:15px}.card.red{color:#d31326}.card.joker{background:linear-gradient(145deg,#ffe78b,#c99525);color:#241a08}.card.selected{transform:translateY(-11px) rotate(-2deg);outline:3px solid var(--gold);filter:drop-shadow(0 0 7px #f4cf58)}.card:disabled{opacity:.45;cursor:default}
+.actions{display:flex;gap:9px;justify-content:center;margin-top:14px;flex-wrap:wrap}button.action{border:0;border-radius:2px;padding:12px 23px;font-weight:1000;letter-spacing:.12em;background:linear-gradient(110deg,#f12a32,#b80e1b);color:white;cursor:pointer;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);box-shadow:0 5px 15px #0008}button.secondary{background:linear-gradient(110deg,#515663,#282c36)}button.action:disabled{opacity:.35;cursor:not-allowed}.hint{font-size:11px;color:var(--muted);text-align:center;margin-top:9px}
+.overlay{position:fixed;inset:0;background:#050609ed;display:flex;align-items:center;justify-content:center;padding:20px;z-index:5}.modal{width:min(460px,100%);background:linear-gradient(145deg,#252832,#11131a);border:1px solid #ffffff38;border-top:4px solid var(--red);border-radius:3px;padding:28px;text-align:center;box-shadow:0 20px 70px #000}.modal h2{margin:0 0 8px;letter-spacing:.12em;font-style:italic}.modal p{color:#c2c6d1;font-size:13px;line-height:1.8}.modal button{margin-top:10px}.small{font-size:10px;color:#969cab;margin-top:10px}
+.flying-card{position:fixed!important;z-index:20;pointer-events:none;margin:0!important;transition:transform .58s cubic-bezier(.18,.78,.22,1),opacity .58s ease;will-change:transform;box-shadow:0 12px 28px #000b!important}
+body.busy button{pointer-events:none}
+@media(max-width:520px){header{padding:12px}main{padding:9px}.table{min-height:315px;padding:10px}.card{width:40px;height:61px}.card .v{font-size:18px}.opponents{gap:5px}.player{padding:8px 3px}.player .name{font-size:11px}.played{min-height:78px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}.flying-card{transition-duration:.01ms!important}}
+</style></head>
+<body>
+<header><div><h1><span>アルティメット大富豪</span></h1><div class="sub">ULTIMATETYCOON</div></div><div class="pill" id="roundTag">ROUND 1 / 3</div></header>
+<main>
+ <div class="topline"><div class="pill">YOU <b id="myRank">平民</b></div><div class="pill">先に手札をなくせば勝利</div><div class="pill status" id="turnLabel">ゲーム準備中</div></div>
+ <section class="table">
+  <div class="opponents" id="opponents"></div>
+  <div class="field"><div class="field-label">CURRENT FIELD</div><div class="played" id="fieldCards"><span class="empty">カードを出してください</span></div><div class="log" id="log">ダイヤの3を持つプレイヤーから開始します。</div></div>
+  <div class="pill" style="text-align:center">場の状態：<b id="fieldState">リセット</b>　/　革命：<b id="revState">OFF</b></div>
+ </section>
+ <section class="hand-wrap"><div class="hand-title"><strong>YOUR HAND</strong><span class="count" id="handCount"></span></div><div class="cards" id="hand"></div><div class="actions"><button class="action" id="playBtn" disabled>PLAY</button><button class="action secondary" id="passBtn" disabled>PASS</button><button class="action secondary" id="newBtn">最初から</button></div><div class="hint" id="hint">カードを選択してください。複数枚は同じ数字を選びます。</div></section>
+</main>
+<div class="overlay" id="overlay"><div class="modal"><h2>アルティメット大富豪</h2><div class="sub">ULTIMATETYCOON</div><p>ペルソナ5の大富豪を参考にした、開発初期のプレイテスト版です。<br>まずはカード選択・出札・パス・CPU対戦の基本ループを確認できます。</p><button class="action" id="startBtn" type="button" onclick="window.startGame()">GAME START</button><div class="small">※現段階では一部ルール・階級交換・3ラウンド集計は未実装です。</div></div></div>
+<script>
+const suits=[{s:'♠',red:false},{s:'♥',red:true},{s:'♦',red:true},{s:'♣',red:false}], vals=['3','4','5','6','7','8','9','10','J','Q','K','A','2'];
+let players=[],hand=[],turn=0,lead=0,field=null,passes=0,revolution=false,finished=[],round=1,selected=new Set(),started=false,openingTurn=true,busy=false;
+const $=id=>document.getElementById(id); const rank=v=>vals.indexOf(v);
+function deckMake(){let d=[];for(const su of suits)for(const v of vals)d.push({s:su.s,red:su.red,v,id:su.s+v});d.push({s:'★',red:false,v:'JOKER',joker:true,id:'J1'},{s:'★',red:false,v:'JOKER',joker:true,id:'J2'});return d}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function init(){busy=false;document.body.classList.remove('busy');players=[{name:'YOU',cards:[],human:true,rank:'平民',out:false},{name:'CPU 01',cards:[],rank:'平民',out:false},{name:'CPU 02',cards:[],rank:'平民',out:false},{name:'CPU 03',cards:[],rank:'平民',out:false}];let d=shuffle(deckMake());d.forEach((c,i)=>players[i%4].cards.push(c));players.forEach(p=>p.cards.sort((a,b)=>cardOrder(a)-cardOrder(b)));hand=players[0].cards;turn=players.findIndex(p=>p.cards.some(c=>c.id==='♦3'));lead=turn;field=null;passes=0;revolution=false;finished=[];selected.clear();openingTurn=true;started=true;render();$('overlay').style.display='none';$('log').textContent='ダイヤの3を持つプレイヤーから開始します。';if(turn!==0)scheduleCpu()}
+function cardOrder(c){return c.joker?99:rank(c.v)}
+function cardHTML(c,sel=false){return `<button class="card ${c.red?'red':''} ${c.joker?'joker':''} ${sel?'selected':''}" data-id="${c.id}"><span class="v">${c.joker?'J':c.v}</span><span class="s">${c.joker?'★':c.s}</span></button>`}
+function render(){ $('roundTag').textContent=`ROUND ${round} / 3`; $('myRank').textContent=players[0]?.rank||'平民';$('turnLabel').textContent=turn===0?'YOUR TURN':players[turn]?.name+' TURN';$('handCount').textContent=`${hand.length} CARDS`; $('hand').innerHTML=hand.map(c=>cardHTML(c,selected.has(c.id))).join('');$('hand').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(busy)return;let id=b.dataset.id;selected.has(id)?selected.delete(id):selected.add(id);render()});$('playBtn').disabled=busy||turn!==0||!selected.size||!validPlay([...selected].map(id=>hand.find(c=>c.id===id)));$('passBtn').disabled=busy||turn!==0||!field;$('opponents').innerHTML=players.slice(1).map((p,i)=>`<div class="player ${turn===i+1?'active':''}"><div class="name">${p.name}</div><div class="rank">${p.rank}</div><div class="count">${p.out?'FINISHED':p.cards.length+' CARDS'}</div></div>`).join('');$('fieldCards').innerHTML=field?field.cards.map(c=>cardHTML(c)).join(''):'<span class="empty">カードを出してください</span>';$('fieldState').textContent=field?`${field.cards.length}枚 / ${field.cards[0].v}`:'リセット';$('revState').textContent=revolution?'ON':'OFF';$('hint').textContent=turn===0?(field?'場より強い同じ枚数のカードを出すか、パスできます。':'好きな組み合わせで場を始められます。'):'CPUが手を選んでいます……';}
+function combo(cards){if(!cards.length||cards.length>4)return null;if(cards.some(c=>c.joker)&&cards.length===1)return {n:1,val:99,joker:true};let normals=cards.filter(c=>!c.joker);if(!normals.length)return {n:cards.length,val:99,joker:true};if(normals.some(c=>c.v!==normals[0].v))return null;return {n:cards.length,val:rank(normals[0].v),eight:normals[0].v==='8',four:cards.length===4,joker:cards.some(c=>c.joker),spade3:cards.length===1&&cards[0].id==='♠3'} }
+function beats(cards){let c=combo(cards);if(!c)return false;if(!field)return true;if(c.n!==field.n)return false;if(field.joker&&c.spade3)return true;if(c.joker&&!field.joker)return true;let a=c.val,b=field.val;if(revolution){a=12-a;b=12-b}return a>b}
+function validPlay(cards){if(!combo(cards))return false;if(!field&&openingTurn&&!cards.some(c=>c.id==='♦3'))return false;return beats(cards)}
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+async function animateCards(cards,who){
+ const target=$('fieldCards');const targetRect=target.getBoundingClientRect();const destinationX=targetRect.left+targetRect.width/2;const destinationY=targetRect.top+targetRect.height/2;
+ const sourceEls=cards.map(c=>document.querySelector(`#hand [data-id="${c.id}"]`)).filter(Boolean);
+ if(!sourceEls.length||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const clones=sourceEls.map(el=>{const r=el.getBoundingClientRect();const clone=el.cloneNode(true);clone.classList.remove('selected');clone.classList.add('flying-card');clone.style.left=r.left+'px';clone.style.top=r.top+'px';clone.style.width=r.width+'px';clone.style.height=r.height+'px';clone.style.transform='translate(0,0) rotate(0deg) scale(1)';document.body.appendChild(clone);el.style.visibility='hidden';return {clone,r,el}});
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ clones.forEach(({clone,r},i)=>{const dx=destinationX-(r.left+r.width/2)+(i-(clones.length-1)/2)*13;const dy=destinationY-(r.top+r.height/2);clone.style.transform=`translate(${dx}px,${dy}px) rotate(${(i-(clones.length-1)/2)*9+ (who===0?-5:5)}deg) scale(1.18)`;clone.style.opacity='0.92'});
+ await wait(590);clones.forEach(({clone,el})=>{clone.remove();el.style.visibility=''});
+}
+async function play(cards,who){if(busy||!validPlay(cards))return false;busy=true;document.body.classList.add('busy');render();await animateCards(cards,who);let previousField=field;let c=combo(cards);openingTurn=false;players[who].cards=players[who].cards.filter(x=>!cards.some(y=>x.id===y.id));if(who===0)hand=players[0].cards;field={cards:[...cards],n:c.n,val:c.val,joker:c.joker,owner:who};passes=0;lead=who;let msg=`${players[who].name} が ${cards.map(x=>x.joker?'JOKER':x.v+x.s).join('・')} を出しました。`;
+ if(c.four){revolution=!revolution;msg+=revolution?' 革命！':' 革命返し！'}
+ let restartLead=false;if(c.spade3&&previousField?.joker&&previousField.n===1){msg+=' 3スペ返し！';clearField(who);restartLead=true}else if(c.eight){msg+=' 8切り！';clearField(who);restartLead=true}
+ if(players[who].cards.length===0&&!players[who].out){players[who].out=true;finished.push(who);msg+=` ${players[who].name} が上がり！`;}
+ $('log').textContent=msg;selected.clear();busy=false;document.body.classList.remove('busy');if(finished.length===3){let last=players.findIndex(p=>!p.out);finished.push(last);players[last].out=true;endRound();return true}
+ if(restartLead&&!players[who].out){turn=who;render();if(turn!==0)scheduleCpu()}else{advance(who);render()}return true}
+function clearField(who){field=null;passes=0;lead=who;turn=who}
+function pass(who){if(busy)return;passes++;$('log').textContent=players[who].name+' はパス。';if(passes>=players.filter(p=>!p.out).length-1){let nextLead=lead;clearField(nextLead);$('log').textContent+=' 場が流れました。';render();if(turn!==0)scheduleCpu();return}advance(who);render()}
+function advance(who){let n=who;do{n=(n+1)%4}while(players[n].out);turn=n;if(turn!==0)scheduleCpu()}
+function scheduleCpu(){const delay=1250+Math.random()*550;setTimeout(cpuStep,delay)}
+function candidates(cards){let out=[];for(let n=1;n<=4;n++){let groups={};for(const c of cards){let k=c.joker?'JOKER':c.v;(groups[k]??=[]).push(c)}for(const arr of Object.values(groups)){if(arr.length>=n){out.push(arr.slice(0,n));if(n>1&&arr.some(c=>c.joker)){let norm=arr.filter(c=>!c.joker);if(norm.length>=n-1)out.push([...norm.slice(0,n-1),cards.find(c=>c.joker)])}}}}return out.filter(a=>a.length>0)}
+function cpuStep(){if(turn===0||!started||busy)return;let p=players[turn],opts=candidates(p.cards).filter(a=>validPlay(a));opts.sort((a,b)=>Math.max(...a.map(cardOrder))-Math.max(...b.map(cardOrder)));if(opts.length&&(!field||Math.random()>.28)){play(opts[0],turn)}else pass(turn)}
+function endRound(){busy=false;document.body.classList.remove('busy');let names=finished.map(i=>players[i].name);$('log').textContent='ラウンド終了！ 順位：'+names.join(' → ');$('turnLabel').textContent='ROUND FINISHED';$('playBtn').disabled=true;$('passBtn').disabled=true;$('hint').textContent='この試作版ではラウンド終了までプレイできます。';$('newBtn').textContent='もう一度プレイ';render()}
+$('playBtn').onclick=()=>{let cs=[...selected].map(id=>hand.find(c=>c.id===id));play(cs,0)};$('passBtn').onclick=()=>{pass(0)};$('newBtn').onclick=()=>{init()};
+window.startGame=function(){try{init();$('overlay').style.display='none';}catch(err){console.error(err);$('log').textContent='起動エラー: '+err.message;$('overlay').style.display='flex';}};
+window.addEventListener('error',e=>{const log=$('log');if(log)log.textContent='エラー: '+e.message;});
+</script></body></html>
